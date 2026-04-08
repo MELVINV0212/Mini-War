@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="MiniWar - A 2D real-time strategy game with AI pathfinding">
+    <title>MiniWar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Title Bar -->
+        <header id="game-header">
+            <h1>⚔️ MiniWar</h1>
+        </header>
+
+        <!-- HUD - Resource & Core HP -->
+        <div id="hud">
+            <div id="hud-left">
+                <div class="hud-item" id="player-core-display">
+                    <span class="hud-label">🏰 Your Core</span>
+                    <div class="hp-bar-container">
+                        <div class="hp-bar hp-bar-blue" id="player-core-hp-bar"></div>
+                    </div>
+                    <span class="hp-text" id="player-core-hp-text">500 / 500</span>
+                </div>
+            </div>
+            <div id="hud-center">
+                <div class="hud-item gold-display">
+                    <span class="gold-icon">💰</span>
+                    <span id="gold-amount">100</span>
+                </div>
+            </div>
+            <div id="hud-right">
+                <div class="hud-item" id="enemy-core-display">
+                    <span class="hud-label">🏰 Enemy Core</span>
+                    <div class="hp-bar-container">
+                        <div class="hp-bar hp-bar-red" id="enemy-core-hp-bar"></div>
+                    </div>
+                    <span class="hp-text" id="enemy-core-hp-text">500 / 500</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Spawn Controls -->
+        <div id="controls">
+            <button class="spawn-btn" id="btn-swordsman" data-unit="swordsman">
+                <span class="btn-icon">⚔️</span>
+                <span class="btn-label">Swordsman</span>
+                <span class="btn-cost">💰 50</span>
+            </button>
+            <button class="spawn-btn" id="btn-archer" data-unit="archer">
+                <span class="btn-icon">🏹</span>
+                <span class="btn-label">Archer</span>
+                <span class="btn-cost">💰 40</span>
+            </button>
+            <button class="spawn-btn" id="btn-tank" data-unit="tank">
+                <span class="btn-icon">🛡️</span>
+                <span class="btn-label">Tank</span>
+                <span class="btn-cost">💰 80</span>
+            </button>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="game-over-overlay" class="hidden">
+            <div id="game-over-box">
+                <h2 id="game-over-title">Game Over</h2>
+                <p id="game-over-message"></p>
+                <button id="btn-restart" class="spawn-btn restart-btn">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-label">Play Again</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
